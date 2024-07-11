@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Modal Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <div class="logo">MM</div>
+      <div>
+        <h1>Multi-Modal Chatbot</h1>
+        <p>Understands your text <em>and</em> your images</p>
+      </div>
+    </header>
+
+    <main id="chat" class="chat">
+      <div class="msg msg--bot">
+        <div class="bubble">
+          Hi! Type a question and optionally attach an image.
+          Try sending a photo and asking <strong>“what is this?”</strong>
+        </div>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <label class="attach" title="Attach an image">
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <span id="attachIcon">+</span>
+      </label>
+      <span id="fileName" class="filename"></span>
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Type a message…"
+        autocomplete="off"
+      />
+      <button id="sendBtn">Send</button>
+    </footer>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const messageInput = document.getElementById("messageInput");
+    const imageInput = document.getElementById("imageInput");
+    const fileName = document.getElementById("fileName");
+    const sendBtn = document.getElementById("sendBtn");
+
+    imageInput.addEventListener("change", () => {
+      fileName.textContent = imageInput.files.length
+        ? imageInput.files[0].name
+        : "";
+    });
+
+    function addMessage(text, who, imgURL) {
+      const wrap = document.createElement("div");
+      wrap.className = `msg msg--${who}`;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      if (imgURL) {
+        const img = document.createElement("img");
+        img.src = imgURL;
+        img.className = "thumb";
+        bubble.appendChild(img);
+      }
+      const span = document.createElement("div");
+      span.innerHTML = text;
+      bubble.appendChild(span);
+      wrap.appendChild(bubble);
+      chat.appendChild(wrap);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    async function send() {
+      const message = messageInput.value.trim();
+      const file = imageInput.files[0];
+      if (!message && !file) return;
+
+      let imgURL = null;
+      if (file) imgURL = URL.createObjectURL(file);
+      addMessage(message || "(image)", "user", imgURL);
+
+      const form = new FormData();
+      if (message) form.append("message", message);
+      if (file) form.append("image", file);
+
+      messageInput.value = "";
+      imageInput.value = "";
+      fileName.textContent = "";
+
+      const typing = document.createElement("div");
+      typing.className = "msg msg--bot";
+      typing.innerHTML = '<div class="bubble bubble--typing">…</div>';
+      chat.appendChild(typing);
+      chat.scrollTop = chat.scrollHeight;
+
+      try {
+        const res = await fetch("/chat", { method: "POST", body: form });
+        const data = await res.json();
+        typing.remove();
+        let meta = "";
+        if (data.context && data.context.modality && data.context.modality !== "none") {
+          meta = `<div class="meta">modality: ${data.context.modality}` +
+                 (data.context.intent ? ` · intent: ${data.context.intent}` : "") +
+                 `</div>`;
+        }
+        addMessage(data.reply + meta, "bot");
+      } catch (e) {
+        typing.remove();
+        addMessage("Network error — is the server running?", "bot");
+      }
+    }
+
+    sendBtn.addEventListener("click", send);
+    messageInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") send();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "responses": {
+    "greeting": [
+      "Hello! Send me a message, a picture, or both and I'll do my best to help.",
+      "Hi there! You can type a question and attach an image — I understand both.",
+      "Hey! What would you like to talk about, or show me?"
+    ],
+    "goodbye": [
+      "Goodbye! Come back any time.",
+      "See you later — it was nice chatting!",
+      "Take care! Ping me whenever you need me."
+    ],
+    "thanks": [
+      "You're welcome!",
+      "Happy to help!",
+      "Anytime — glad that was useful."
+    ],
+    "identify_object": [
+      "Send the picture along and I'll tell you what I think it is.",
+      "Attach an image and I'll identify the object for you."
+    ],
+    "describe_image": [
+      "Share the image and I'll describe what I see in it.",
+      "Upload a photo and I'll break down what's in it."
+    ],
+    "image_question": [
+      "Looking at your picture, I'm most confident it's a {label} (~{confidence}% sure). My other guesses are: {others}.",
+      "That image looks like a {label} to me ({confidence}% confidence). It could also be: {others}.",
+      "Based on the photo, I'd say this is a {label} ({confidence}%). Runner-up guesses: {others}."
+    ],
+    "help": [
+      "I'm a multi-modal chatbot: I understand typed text using NLP (NLTK + spaCy) and recognise images using a CNN (TensorFlow + OpenCV). Try sending a photo with a question like 'what is this?'.",
+      "You can chat with me normally, send an image, or do both at once — for example attach a picture and ask 'what kind of animal is this?'."
+    ],
+    "about": [
+      "I'm a multi-modal chatbot built with Python. I combine natural-language understanding with computer vision so I can reason about text and images together.",
+      "I'm an AI assistant that reads your words and looks at your pictures, then blends both to answer you."
+    ],
+    "weather_smalltalk": [
+      "I can't check live weather, but I'm always sunny on the inside!",
+      "No live forecast here, but if you send a photo of the sky I'll tell you what I see."
+    ],
+    "fallback": [
+      "I'm not totally sure I understood that. Could you rephrase, or send me an image?",
+      "Hmm, I didn't quite catch that. Try asking another way — or attach a picture.",
+      "I'm still learning! Could you give me a bit more detail or send an image?"
+    ]
+  }
+}

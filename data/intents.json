@@ -1,0 +1,100 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi there",
+        "hey",
+        "good morning",
+        "good evening",
+        "what's up",
+        "howdy"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "talk to you soon",
+        "catch you later",
+        "i have to go"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "that's helpful",
+        "appreciate it",
+        "thanks a lot",
+        "much obliged"
+      ]
+    },
+    {
+      "tag": "identify_object",
+      "patterns": [
+        "what is this",
+        "what is in this picture",
+        "can you tell me what this is",
+        "identify this object",
+        "what do you see",
+        "what's in the image"
+      ]
+    },
+    {
+      "tag": "describe_image",
+      "patterns": [
+        "describe this image",
+        "tell me about this photo",
+        "what does this picture show",
+        "explain what's happening here",
+        "give me a description of this"
+      ]
+    },
+    {
+      "tag": "image_question",
+      "patterns": [
+        "is this a dog",
+        "what breed is this",
+        "what kind of animal is this",
+        "what type of object is shown",
+        "how many things are in the picture",
+        "what color is this"
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "help",
+        "what can you do",
+        "how does this work",
+        "what are your features",
+        "how do i use you",
+        "what can you understand"
+      ]
+    },
+    {
+      "tag": "about",
+      "patterns": [
+        "who are you",
+        "what are you",
+        "tell me about yourself",
+        "are you a robot",
+        "what is your name"
+      ]
+    },
+    {
+      "tag": "weather_smalltalk",
+      "patterns": [
+        "how's the weather",
+        "is it sunny",
+        "do you like rain",
+        "what's the temperature like"
+      ]
+    }
+  ]
+}
